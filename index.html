@@ -42,25 +42,25 @@
                     <h3 class="panel-title">Objective</h3>
                     <div class="entry-grid">
                         <div class="input-group">
-                            <label for="playerNameInput">Collect treasure</label>
-                            <input type="text" id="playerNameInput" maxlength="14" placeholder="Accumulate treasure to gain points" autocomplete="off">
+                            <label for="playerNameInput">Collect cargo</label>
+                            <input type="text" id="playerNameInput" maxlength="14" placeholder="Accumulate cargo to gain points" autocomplete="off">
                         </div>
                         <div class="entry-separator">and</div>
                         <div class="input-group">
-                            <label for="playerCodeInput">Avoid obstacles</label>
-                            <input type="text" id="playerCodeInput" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="Don't touch the other cars" autocomplete="off">
+                            <label for="playerCodeInput">Avoid enemies</label>
+                            <input type="text" id="playerCodeInput" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="Don't touch the other enemies" autocomplete="off">
                         </div>
                     </div>
                     <p class="entry-hint">Designed by High Cloud 8</p>
                     <p id="nameError" class="name-error">You must enter name or code to start.</p>
                 </div>
-                <h3>Leaderboard</h3>
+                <h3>Instructions</h3>
                 <table class="ranking-table">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>Player</th>
-                            <th>Top Score</th>
+                            <th>Collect cargo</th>
+                            <th>Avoid enemies</th>
                         </tr>
                     </thead>
                     <tbody id="startLeaderboardBody"></tbody>
@@ -93,13 +93,13 @@
             <h2>GAME OVER</h2>
             <p>Final Score: <span id="finalScore">0</span></p>
             <p>Level Reached: <span id="finalLevel">1</span> | Lives Left: <span id="finalLives">0</span></p>
-            <h3>Leaderboard</h3>
+            <h3>Instructions</h3>
             <table class="ranking-table">
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Player</th>
-                        <th>High Score</th>
+                        <th>Collect cargo</th>
+                        <th>Avoid enemies</th>
                     </tr>
                 </thead>
                 <tbody id="endLeaderboardBody"></tbody>
@@ -107,13 +107,27 @@
             <button id="restartBtn">New Game</button>
         </div>
         <div class="instructions" id="instructions">
-            <h3>Controls &amp; Objectives</h3>
-            <ul>
-                <li>Move the car any way.</li>
-                <li>Avoid cars and obstacles to avoid crashing.</li>
-                <li>Collect coins, fuel, and power-ups.</li>
-                <li>PAUSE: Pause or resume.</li>
-            </ul>
+            <h3>Instructions</h3>
+            <div class="instructions-grid">
+                <div class="instruction-column">
+                    <h4>Collect cargo</h4>
+                    <ul>
+                        <li>Coins</li>
+                        <li>Smiles</li>
+                        <li>Points</li>
+                        <li>Iron</li>
+                    </ul>
+                </div>
+                <div class="instruction-column">
+                    <h4>Avoid enemies</h4>
+                    <ul>
+                        <li>Cars</li>
+                        <li>Red enemies</li>
+                        <li>Rival</li>
+                        <li>Opponent</li>
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
     <script src="game.js"></script>
