@@ -54,7 +54,7 @@ body {
     margin-bottom: 4px;
 }
 
-.score, .lives, .level, .fuel, .cargo, .highscore {
+.score, .lives, .level, .fuel, .cargo {
     padding: 8px 15px;
     background: rgba(0, 0, 0, 0.5);
     border: 2px solid #ff6600;
@@ -111,11 +111,13 @@ body {
     background-size: cover;
     background-position: center;
     opacity: 0;
+    pointer-events: none;
     transition: opacity 700ms ease;
 }
 
 .promo-slide.active {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .promo-overlay {
@@ -194,7 +196,14 @@ body {
     margin-bottom: 30px;
 }
 
-#resumeBtn {
+.pause-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+#resumeBtn, #newGameBtn {
     padding: 15px 30px;
     background: #ff6600;
     color: #000;
@@ -206,7 +215,7 @@ body {
     cursor: pointer;
 }
 
-#resumeBtn:hover {
+#resumeBtn:hover, #newGameBtn:hover {
     background: #cc5500;
 }
 
@@ -224,7 +233,7 @@ body {
 
 .start-screen {
     position: absolute;
-    top: 60%;
+    top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     background: rgba(0, 0, 0, 0.95);
@@ -233,13 +242,23 @@ body {
     border-radius: 10px;
     display: none;
     z-index: 10;
+    width: min(82vw, 760px);
+    font-size: 20px;
     max-width: min(92vw, 760px);
+    min-height: 72dvh;
     max-height: 88dvh;
     overflow: auto;
 }
 
 .start-screen.active {
-    display: block;
+    display: flex;
+}
+
+.start-screen > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .start-screen h2 {
@@ -360,16 +379,43 @@ body {
 
 .instructions {
     position: absolute;
-    bottom: calc(100px + env(safe-area-inset-bottom));
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 0, 0, 0.8);
-    padding: 10px;
-    border: 2px solid #ff6600;
-    border-radius: 5px;
-    font-size: 14px;
-    max-width: 90%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+    width: min(90vw, 700px);
+    max-height: calc(100dvh - 32px);
+    overflow: auto;
+    background: rgba(0, 0, 0, 0.96);
+    padding: 24px;
+    border: 3px solid #ff6600;
+    border-radius: 10px;
+    box-shadow: 0 0 24px rgba(255, 102, 0, 0.65);
+    font-size: 18px;
+    text-align: left;
     display: none;
+}
+
+.instructions h3 {
+    color: #ff8a2a;
+    font-size: 1.5em;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.instructions ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.instructions li {
+    padding: 12px;
+    background: rgba(255, 102, 0, 0.1);
+    border: 1px solid rgba(255, 102, 0, 0.7);
+    border-radius: 6px;
+    line-height: 1.4;
 }
 
 @media (max-width: 760px) {
@@ -388,7 +434,7 @@ body {
         letter-spacing: 2px;
         margin-bottom: 2px;
     }
-    .score, .lives, .level, .fuel, .cargo, .highscore {
+    .score, .lives, .level, .fuel, .cargo {
         padding: 4px 8px;
         font-size: 11px;
     }
@@ -397,7 +443,7 @@ body {
         padding: 7px 10px;
     }
     .promo-strip {
-        height: 74px;
+        height: 100px;
         border-radius: 8px;
     }
     .promo-overlay {
@@ -408,17 +454,34 @@ body {
         padding: 3px 8px;
     }
     .instructions {
-        font-size: 12px;
-        bottom: calc(86px + env(safe-area-inset-bottom));
-        max-width: 96%;
+        width: min(90vw, 560px);
+        padding: 16px;
+        font-size: 14px;
+    }
+    .instructions ul {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+    .instructions li {
+        padding: 10px;
     }
     .start-screen, .game-over {
         top: 52%;
-        padding: 14px;
+        padding: 20px;
         max-width: 95vw;
-        width: min(95vw, 560px);
+        width: min(82vw, 620px);
         max-height: calc(100dvh - 210px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
         overflow-y: auto;
+    }
+    .start-screen {
+        top: 51%;
+        font-size: 18px;
+    }
+    .start-screen #startGameBtn {
+        align-self: center;
+        width: min(64vw, 225px);
+        padding: 18px 16px;
+        font-size: 22px;
     }
     .start-screen h2, .game-over h2 {
         font-size: 2em;
@@ -428,32 +491,95 @@ body {
         margin-bottom: 12px;
     }
     .access-panel {
-        padding: 12px;
+        padding: 24px;
         margin-bottom: 12px;
     }
     .panel-title {
         font-size: 1.6em;
-        margin-bottom: 10px;
+        margin-bottom: 18px;
     }
     .entry-grid {
-        gap: 10px;
+        gap: 20px;
+    }
+    .input-group label {
+        margin-bottom: 10px;
     }
     .input-group input {
-        width: min(82vw, 260px);
-        padding: 7px;
+        width: min(70vw, 365px);
+        padding: 12px;
+        font-size: 16px;
+    }
+    .entry-hint {
+        font-size: 1em;
+        margin-top: 15px;
     }
     .ranking-table {
         margin-bottom: 12px;
     }
     .menu-promo-strip {
-        height: 88px;
+        height: 120px;
         margin-bottom: 14px;
     }
     .start-screen.active ~ .promo-strip {
         opacity: 0.55;
     }
     .ranking-table th, .ranking-table td {
-        padding: 5px;
+        padding: 8px;
+        font-size: 16px;
+    }
+}
+
+@media (max-height: 1150px) {
+    .start-screen {
+        top: 50%;
+        min-height: 0;
+        max-height: calc(100dvh - 32px);
+        padding: 12px;
+        overflow: hidden;
+        font-size: clamp(14px, 2dvh, 18px);
+    }
+    .start-screen > div {
+        min-height: 0;
+    }
+    .start-screen .start-badge {
+        margin-bottom: 8px;
+    }
+    .start-screen .menu-promo-strip {
+        height: clamp(56px, 8dvh, 88px);
+        margin-bottom: 8px;
+    }
+    .start-screen .access-panel {
+        padding: clamp(8px, 1.5dvh, 14px);
+        margin-bottom: 6px;
+    }
+    .start-screen .panel-title {
+        font-size: 1.35em;
+        margin-bottom: clamp(4px, 1dvh, 8px);
+    }
+    .start-screen .entry-grid {
+        gap: clamp(3px, 1dvh, 8px);
+    }
+    .start-screen .input-group label {
+        margin-bottom: 3px;
+    }
+    .start-screen .input-group input {
+        padding: clamp(4px, 0.8dvh, 7px);
+        font-size: 14px;
+    }
+    .start-screen .entry-hint {
+        font-size: 0.85em;
+        margin-top: 6px;
+    }
+    .start-screen .ranking-table {
+        margin-bottom: 6px;
+    }
+    .start-screen .ranking-table th,
+    .start-screen .ranking-table td {
+        padding: 4px;
         font-size: 12px;
+    }
+    .start-screen #startGameBtn {
+        padding: 8px 12px;
+        font-size: 16px;
     }
 }
