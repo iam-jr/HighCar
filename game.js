@@ -46,6 +46,8 @@ const defaultLeaderboard = [
         name: 'Starter',
         playerId: '003',
         score: 5000,
+        cargo: 'Coins',
+        enemy: 'Cars',
         level: 5,
         lives: 2,
         date: '2026-03-31'
@@ -54,6 +56,8 @@ const defaultLeaderboard = [
         name: 'Driver',
         playerId: '003',
         score: 4200,
+        cargo: 'Smiles',
+        enemy: 'Red enemies',
         level: 4,
         lives: 1,
         date: '2026-03-30'
@@ -62,6 +66,8 @@ const defaultLeaderboard = [
         name: 'Racer',
         playerId: '003',
         score: 3500,
+        cargo: 'Points',
+        enemy: 'Rivals',
         level: 3,
         lives: 3,
         date: '2026-03-29'
@@ -70,6 +76,8 @@ const defaultLeaderboard = [
         name: 'Logistic',
         playerId: '003',
         score: 2800,
+        cargo: 'Iron',
+        enemy: 'Opponents',
         level: 2,
         lives: 1,
         date: '2026-03-28'
@@ -403,11 +411,26 @@ function loadLeaderboard() {
                 name: normalizeLeaderboardName(entry.name || ''),
                 playerId: isValidPlayerId(entry.playerId || '') ? entry.playerId : '',
                 score: Math.floor(entry.score),
+                cargo: typeof entry.cargo === 'string' ? entry.cargo : '',
+                enemy: typeof entry.enemy === 'string' ? entry.enemy : '',
                 level: Math.max(1, Math.floor(entry.level || 1)),
                 lives: Math.max(0, Math.floor(entry.lives || 0)),
                 date: entry.date || new Date().toISOString().split('T')[0]
             }))
             .filter(entry => normalizeNameKey(entry.name) !== 'guest')
+            .map(entry => {
+                if (entry.cargo && entry.enemy) {
+                    return entry;
+                }
+
+                const defaultEntry = defaultLeaderboard.find(item =>
+                    normalizeNameKey(item.name) === normalizeNameKey(entry.name)
+                );
+
+                return defaultEntry
+                    ? { ...entry, cargo: defaultEntry.cargo, enemy: defaultEntry.enemy }
+                    : entry;
+            })
             .sort((a, b) => b.score - a.score)
             .slice(0, 10);
 
@@ -973,8 +996,8 @@ function renderLeaderboard(tableBody, data) {
         const row = document.createElement('tr');
         row.innerHTML = `
             <td>${index + 1}</td>
-            <td>${entry.name}</td>
-            <td>${entry.score}</td>
+            <td>${entry.cargo || entry.name}</td>
+            <td>${entry.enemy || entry.score}</td>
         `;
         tableBody.appendChild(row);
     });
