@@ -22,14 +22,13 @@
             <div class="score">Score: <span id="score">0</span></div>
             <div class="lives">Lives: <span id="lives">3</span></div>
             <div class="cargo">Coins: <span id="cargo">0</span></div>
-            <div class="highscore">Highscore: <span id="highScore">0</span></div>
             <button id="pauseBtn" class="pause-control" type="button">PAUSE</button>
         </div>
 
         <div class="start-screen active" id="startScreen">
             <div>
                 <h2>HIGH CAR</h2>
-                <p class="start-badge">High Score 0 pts | Level 1</p>
+                <p class="start-badge">Reach your top score</p>
                 <div class="promo-strip menu-promo-strip" aria-label="Road gallery preview">
                     <a class="promo-slide active" href="https://google.com" target="_blank" rel="noopener noreferrer" aria-label="Visit Google" style="--slide-bg: url('img/google-promotion.png');"></a>
                     <a class="promo-slide" href="https://tunein.com" target="_blank" rel="noopener noreferrer" aria-label="Visit TuneIn" style="--slide-bg: url('img/Tunein-promotion.png');"></a>
@@ -40,19 +39,19 @@
                     </div>
                 </div>
                 <div class="player-form access-panel">
-                    <h3 class="panel-title">Player Access</h3>
+                    <h3 class="panel-title">Objective</h3>
                     <div class="entry-grid">
                         <div class="input-group">
-                            <label for="playerNameInput">Name</label>
-                            <input type="text" id="playerNameInput" maxlength="14" placeholder="Enter a name" autocomplete="off">
+                            <label for="playerNameInput">Collect treasure</label>
+                            <input type="text" id="playerNameInput" maxlength="14" placeholder="Accumulate treasure to gain points" autocomplete="off">
                         </div>
-                        <div class="entry-separator">or</div>
+                        <div class="entry-separator">and</div>
                         <div class="input-group">
-                            <label for="playerCodeInput">ID Code (3 digits)</label>
-                            <input type="text" id="playerCodeInput" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="001" autocomplete="off">
+                            <label for="playerCodeInput">Avoid obstacles</label>
+                            <input type="text" id="playerCodeInput" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="Don't touch the other cars" autocomplete="off">
                         </div>
                     </div>
-                    <p class="entry-hint">Enter with name or code. If both, they must match.</p>
+                    <p class="entry-hint">Designed by High Cloud 8</p>
                     <p id="nameError" class="name-error">You must enter name or code to start.</p>
                 </div>
                 <h3>Leaderboard</h3>
@@ -61,8 +60,7 @@
                         <tr>
                             <th>#</th>
                             <th>Player</th>
-                            <th>High Score</th>
-                            <th>Code</th>
+                            <th>Top Score</th>
                         </tr>
                     </thead>
                     <tbody id="startLeaderboardBody"></tbody>
@@ -83,9 +81,12 @@
         </div>
         <div class="pause-menu" id="pauseMenu">
             <div>
-                <h2>PAUSA</h2>
-                <p>Haz clic en REANUDAR para continuar</p>
-                <button id="resumeBtn">REANUDAR</button>
+                <h2>PAUSED</h2>
+                <p>Click RESUME to continue</p>
+                <div class="pause-actions">
+                    <button id="resumeBtn" type="button">RESUME</button>
+                    <button id="newGameBtn" type="button">New Game</button>
+                </div>
             </div>
         </div>
         <div class="game-over" id="gameOver">
@@ -99,7 +100,6 @@
                         <th>#</th>
                         <th>Player</th>
                         <th>High Score</th>
-                        <th>Code</th>
                     </tr>
                 </thead>
                 <tbody id="endLeaderboardBody"></tbody>
@@ -107,8 +107,13 @@
             <button id="restartBtn">New Game</button>
         </div>
         <div class="instructions" id="instructions">
-            <h3>Controls:</h3>
-            <p>Mouse/touch moves the car | SPACE for nitro boost | Collect coins, fuel, power-ups | Avoid obstacles | PAUSE button | Arrow keys also work</p>
+            <h3>Controls &amp; Objectives</h3>
+            <ul>
+                <li>Move the car any way.</li>
+                <li>Avoid cars and obstacles to avoid crashing.</li>
+                <li>Collect coins, fuel, and power-ups.</li>
+                <li>PAUSE: Pause or resume.</li>
+            </ul>
         </div>
     </div>
     <script src="game.js"></script>
