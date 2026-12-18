@@ -35,15 +35,15 @@ const LEADERBOARD_KEY = 'high-car-leaderboard-v1';
 const PLAYER_IDS_KEY = 'high-car-player-ids-v1';
 const LAST_ACCESS_KEY = 'high-car-last-access-v1';
 const PRESET_PLAYER_IDS = {
-    jr: '001',
+    Starter: '001',
     driver: '002',
     racer: '003',
     logistic: '004'
 };
-const FIXED_PLAYER_ID_KEYS = new Set(Object.keys(PRESET_PLAYER_IDS));
+const FIXED_PLAYER_ID_KEYS = new Set(Object.keys(PRESET_PLAYER_IDS).map(normalizeNameKey));
 const defaultLeaderboard = [
     {
-        name: 'JR',
+        name: 'Starter',
         playerId: '001',
         score: 5000,
         level: 5,
@@ -382,6 +382,11 @@ function sanitizePlayerName(name) {
     return String(name || '').trim().substring(0, 14).replace(/[<>\"'&]/g, '');
 }
 
+function normalizeLeaderboardName(name) {
+    const sanitizedName = sanitizePlayerName(name);
+    return normalizeNameKey(sanitizedName) === 'jr' ? 'Starter' : sanitizedName;
+}
+
 function loadLeaderboard() {
     try {
         const raw = localStorage.getItem(LEADERBOARD_KEY);
@@ -397,13 +402,14 @@ function loadLeaderboard() {
         const validEntries = parsed
             .filter(entry => entry && typeof entry === 'object' && typeof entry.score === 'number' && entry.score >= 0)
             .map(entry => ({
-                name: sanitizePlayerName(entry.name || ''),
+                name: normalizeLeaderboardName(entry.name || ''),
                 playerId: isValidPlayerId(entry.playerId || '') ? entry.playerId : '',
                 score: Math.floor(entry.score),
                 level: Math.max(1, Math.floor(entry.level || 1)),
                 lives: Math.max(0, Math.floor(entry.lives || 0)),
                 date: entry.date || new Date().toISOString().split('T')[0]
             }))
+            .filter(entry => normalizeNameKey(entry.name) !== 'guest')
             .sort((a, b) => b.score - a.score)
             .slice(0, 10);
 
@@ -419,13 +425,17 @@ function saveLeaderboard() {
 
 function updateLeaderboard(name, playerId, score, level, lives) {
     const newEntry = {
-        name: sanitizePlayerName(name),
+        name: normalizeLeaderboardName(name),
         playerId: isValidPlayerId(playerId) ? playerId : '',
         score: Math.floor(score),
         level: Math.max(1, Math.floor(level)),
         lives: Math.max(0, Math.floor(lives)),
         date: new Date().toISOString().split('T')[0]
     };
+
+    if (normalizeNameKey(newEntry.name) === 'guest') {
+        return;
+    }
 
     leaderboard = leaderboard.filter(entry => !(entry.name === newEntry.name && entry.playerId === newEntry.playerId));
     leaderboard.push(newEntry);
