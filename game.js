@@ -35,16 +35,16 @@ const LEADERBOARD_KEY = 'high-car-leaderboard-v1';
 const PLAYER_IDS_KEY = 'high-car-player-ids-v1';
 const LAST_ACCESS_KEY = 'high-car-last-access-v1';
 const PRESET_PLAYER_IDS = {
-    Starter: '001',
-    driver: '002',
+    Starter: '003',
+    driver: '003',
     racer: '003',
-    logistic: '004'
+    logistic: '003'
 };
 const FIXED_PLAYER_ID_KEYS = new Set(Object.keys(PRESET_PLAYER_IDS).map(normalizeNameKey));
 const defaultLeaderboard = [
     {
         name: 'Starter',
-        playerId: '001',
+        playerId: '003',
         score: 5000,
         level: 5,
         lives: 2,
@@ -52,7 +52,7 @@ const defaultLeaderboard = [
     },
     {
         name: 'Driver',
-        playerId: '002',
+        playerId: '003',
         score: 4200,
         level: 4,
         lives: 1,
@@ -68,7 +68,7 @@ const defaultLeaderboard = [
     },
     {
         name: 'Logistic',
-        playerId: '004',
+        playerId: '003',
         score: 2800,
         level: 2,
         lives: 1,
@@ -78,12 +78,10 @@ const defaultLeaderboard = [
 
 let playerIdsByName = loadPlayerIds();
 let leaderboard = loadLeaderboard();
-let highScore = leaderboard.length > 0 ? leaderboard[0].score : 0;
 let currentPlayerName = '';
 let currentPlayerId = '';
 
 // DOM elements
-const highScoreEl = document.getElementById('highScore');
 const startScreenEl = document.getElementById('startScreen');
 const startLeaderboardBodyEl = document.getElementById('startLeaderboardBody');
 const endLeaderboardBodyEl = document.getElementById('endLeaderboardBody');
@@ -442,7 +440,6 @@ function updateLeaderboard(name, playerId, score, level, lives) {
     leaderboard.sort((a, b) => b.score - a.score);
     leaderboard = leaderboard.slice(0, 10);
     saveLeaderboard();
-    highScore = leaderboard.length > 0 ? leaderboard[0].score : 0;
 }
 
 // Game objects
@@ -604,14 +601,12 @@ function updateUI() {
     const levelEl = document.getElementById('level');
     const fuelEl = document.getElementById('fuel');
     const cargoEl = document.getElementById('cargo');
-    const highScoreValueEl = document.getElementById('highScore');
 
     if (scoreEl) scoreEl.textContent = String(score);
     if (livesEl) livesEl.textContent = String(lives);
     if (levelEl) levelEl.textContent = String(level);
     if (fuelEl) fuelEl.textContent = String(Math.floor(fuel));
     if (cargoEl) cargoEl.textContent = String(cargo);
-    if (highScoreValueEl) highScoreValueEl.textContent = String(highScore);
 }
 
 function spawnObjects() {
@@ -937,6 +932,21 @@ if (resumeBtn) {
     resumeBtn.addEventListener('click', togglePause);
 }
 
+const newGameBtn = document.getElementById('newGameBtn');
+newGameBtn.addEventListener('click', () => {
+    gameRunning = false;
+    paused = false;
+    if (playerNameInputEl.value.trim() === 'Guest') {
+        playerNameInputEl.value = '';
+    }
+    document.getElementById('pauseMenu').classList.remove('active');
+    gameContainerEl.classList.remove('paused');
+    pauseBtn.textContent = 'PAUSE';
+    document.getElementById('gameOver').classList.remove('active');
+    startScreenEl.classList.add('active');
+    resetGame();
+});
+
 function togglePause() {
     paused = !paused;
     const pauseMenu = document.getElementById('pauseMenu');
@@ -965,7 +975,6 @@ function renderLeaderboard(tableBody, data) {
             <td>${index + 1}</td>
             <td>${entry.name}</td>
             <td>${entry.score}</td>
-            <td>${entry.playerId}</td>
         `;
         tableBody.appendChild(row);
     });
@@ -979,7 +988,6 @@ startGameBtn.addEventListener('click', () => {
 
     if (!name && !code) {
         name = 'Guest';
-        playerNameInputEl.value = name;
     }
 
     nameErrorEl.style.display = 'none';
@@ -1021,11 +1029,11 @@ startGameBtn.addEventListener('click', () => {
     currentPlayerId = playerId;
     saveLastAccess(playerName, playerId);
 
-    // Show instructions for 2 seconds
-    document.getElementById('instructions').style.display = 'block';
+    const instructionsEl = document.getElementById('instructions');
+    instructionsEl.style.display = 'block';
+    startScreenEl.classList.remove('active');
     setTimeout(() => {
-        document.getElementById('instructions').style.display = 'none';
-        startScreenEl.classList.remove('active');
+        instructionsEl.style.display = 'none';
         // Reset pause state
         paused = false;
         const pauseMenu = document.getElementById('pauseMenu');
@@ -1036,7 +1044,7 @@ startGameBtn.addEventListener('click', () => {
         resetGame();
         gameRunning = true;
         gameLoop();
-    }, 2000);
+    }, 3000);
 });
 
 restartBtn.addEventListener('click', () => {
@@ -1052,10 +1060,3 @@ restartBtn.addEventListener('click', () => {
     gameRunning = true;
     gameLoop();
 });
-
-// Load last access
-const lastAccess = loadLastAccess();
-if (lastAccess) {
-    if (lastAccess.name) playerNameInputEl.value = lastAccess.name;
-    if (lastAccess.playerId) playerCodeInputEl.value = lastAccess.playerId;
-}
